@@ -240,7 +240,7 @@ github.com/xrash/smetrics
 ## explicit; go 1.25.0
 go.opentelemetry.io/auto/sdk
 go.opentelemetry.io/auto/sdk/internal/telemetry
-# go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0
+# go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.73.0
 ## explicit; go 1.26.0
 go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc
 go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc/internal
@@ -260,11 +260,9 @@ go.opentelemetry.io/otel/propagation/internal/hextable
 go.opentelemetry.io/otel/semconv/internal/metricpool
 go.opentelemetry.io/otel/semconv/v1.17.0
 go.opentelemetry.io/otel/semconv/v1.37.0
-go.opentelemetry.io/otel/semconv/v1.37.0/rpcconv
-go.opentelemetry.io/otel/semconv/v1.43.0
-go.opentelemetry.io/otel/semconv/v1.43.0/rpcconv
 go.opentelemetry.io/otel/semconv/v1.45.0
 go.opentelemetry.io/otel/semconv/v1.45.0/otelconv
+go.opentelemetry.io/otel/semconv/v1.45.0/rpcconv
 # go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0
 ## explicit; go 1.26.0
 go.opentelemetry.io/otel/exporters/otlp/otlptrace
@@ -328,7 +326,7 @@ go.yaml.in/yaml/v4/plugin/errorformat/v3
 go.yaml.in/yaml/v4/plugin/errorformat/v4
 go.yaml.in/yaml/v4/plugin/loaderlimits
 go.yaml.in/yaml/v4/plugin/mergekey
-# golang.org/x/mod v0.42.0
+# golang.org/x/mod v0.43.0
 ## explicit; go 1.26.0
 golang.org/x/mod/semver
 # golang.org/x/net v0.63.0
@@ -391,7 +389,7 @@ golang.org/x/text/unicode/norm
 # golang.org/x/time v0.16.0
 ## explicit; go 1.26.0
 golang.org/x/time/rate
-# golang.org/x/tools v0.52.1-0.20261106145633-d407941a339a
+# golang.org/x/tools v0.53.0
 ## explicit; go 1.26.0
 golang.org/x/tools/cover
 golang.org/x/tools/go/ast/edge
@@ -528,10 +526,10 @@ google.golang.org/protobuf/types/known/wrapperspb
 # gopkg.in/inf.v0 v0.9.1
 ## explicit
 gopkg.in/inf.v0
-# k8s.io/api v0.39.0-alpha.0
+# k8s.io/api v0.38.0-rc.1
 ## explicit; go 1.27.0
 k8s.io/api/core/v1
-# k8s.io/apimachinery v0.39.0-alpha.0
+# k8s.io/apimachinery v0.38.0-rc.1
 ## explicit; go 1.27.0
 k8s.io/apimachinery/pkg/api/errors
 k8s.io/apimachinery/pkg/api/meta
@@ -579,10 +577,10 @@ k8s.io/apimachinery/pkg/util/yaml
 k8s.io/apimachinery/pkg/version
 k8s.io/apimachinery/pkg/watch
 k8s.io/apimachinery/third_party/forked/golang/reflect
-# k8s.io/cli-runtime v0.39.0-alpha.0
+# k8s.io/cli-runtime v0.38.0-rc.1
 ## explicit; go 1.27.0
 k8s.io/cli-runtime/pkg/printers
-# k8s.io/client-go v0.39.0-alpha.0
+# k8s.io/client-go v0.38.0-rc.1
 ## explicit; go 1.27.0
 k8s.io/client-go/features
 k8s.io/client-go/pkg/apis/clientauthentication
@@ -608,14 +606,14 @@ k8s.io/client-go/util/flowcontrol
 k8s.io/client-go/util/jsonpath
 k8s.io/client-go/util/keyutil
 k8s.io/client-go/util/workqueue
-# k8s.io/component-base v0.39.0-alpha.0
+# k8s.io/component-base v0.38.0-rc.1
 ## explicit; go 1.27.0
 k8s.io/component-base/logs/logreduction
-# k8s.io/cri-api v0.39.0-alpha.0
+# k8s.io/cri-api v0.38.0-rc.1
 ## explicit; go 1.26.0
 k8s.io/cri-api/pkg/apis
 k8s.io/cri-api/pkg/apis/runtime/v1
-# k8s.io/cri-client v0.39.0-alpha.0
+# k8s.io/cri-client v0.38.0-rc.1
 ## explicit; go 1.27.0
 k8s.io/cri-client/pkg
 k8s.io/cri-client/pkg/logs
@@ -632,14 +630,14 @@ k8s.io/klog/v2/internal/severity
 k8s.io/klog/v2/internal/sloghandler
 k8s.io/klog/v2/internal/verbosity
 k8s.io/klog/v2/textlogger
-# k8s.io/kubectl v0.39.0-alpha.0
+# k8s.io/kubectl v0.38.0-rc.1
 ## explicit; go 1.27.0
 k8s.io/kubectl/pkg/util/interrupt
 k8s.io/kubectl/pkg/util/term
-# k8s.io/kubelet v0.39.0-alpha.0
+# k8s.io/kubelet v0.38.0-rc.1
 ## explicit; go 1.27.0
 k8s.io/kubelet/pkg/types
-# k8s.io/streaming v0.39.0-alpha.0
+# k8s.io/streaming v0.38.0-rc.1
 ## explicit; go 1.26.0
 k8s.io/streaming/pkg/httpstream
 k8s.io/streaming/pkg/httpstream/spdy
