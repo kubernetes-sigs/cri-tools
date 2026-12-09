@@ -1,6 +1,6 @@
 module sigs.k8s.io/cri-tools
 
-go 1.27.0
+go 1.27.5
 
 require (
 	github.com/containerd/nri v0.12.5

@@ -739,19 +739,18 @@ func normalizeRepoTagPair(repoTags []string, imageName string) (repoTagPairs [][
 	}
 
 	for _, repoTag := range repoTags {
-		idx := strings.LastIndex(repoTag, ":")
-		if idx == -1 {
+		name, tag, found := strings.CutLast(repoTag, ":")
+		if !found {
 			repoTagPairs = append(repoTagPairs, []string{"errorRepoTag", "errorRepoTag"})
 
 			continue
 		}
 
-		name := repoTag[:idx]
 		if name == none {
 			name = imageName
 		}
 
-		repoTagPairs = append(repoTagPairs, []string{name, repoTag[idx+1:]})
+		repoTagPairs = append(repoTagPairs, []string{name, tag})
 	}
 
 	return

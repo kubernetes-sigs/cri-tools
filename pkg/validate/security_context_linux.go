@@ -1340,7 +1340,7 @@ var _ = framework.KubeDescribe("Security Context", func() {
 			podID, podConfig, podLogDir = createPodSandboxWithLogDirectory(ctx, rc)
 		})
 
-		createContainerWithNoNewPrivs := func(ctx context.Context, name string, noNewPrivs bool, uid int64) string {
+		createContainerWithNoNewPrivs := func(ctx context.Context, name string, noNewPrivs bool, uid int64) {
 			By("create container " + name)
 			containerConfig := &runtimeapi.ContainerConfig{
 				Metadata: framework.BuildContainerMetadata(name, framework.DefaultAttempt),
@@ -1362,8 +1362,6 @@ var _ = framework.KubeDescribe("Security Context", func() {
 			Eventually(func() runtimeapi.ContainerState {
 				return getContainerStatus(ctx, rc, containerID).GetState()
 			}, time.Minute, time.Second*4).Should(Equal(runtimeapi.ContainerState_CONTAINER_EXITED))
-
-			return containerID
 		}
 
 		It("should not allow privilege escalation when true", func(ctx SpecContext) {
