@@ -27,14 +27,14 @@ jobs:
         # ╟──────────────────┼───────────┼─────────╢
         # ║ hcshim           │           │ runhcs  ║
         # ╚══════════════════╧═══════════╧═════════╝
-        os: [ubuntu-24.04, windows-2025]
+        os: [ubuntu-26.04, windows-2025]
         # not every command likes the slash in branch name.
         # So will use format command to replace to either `_` or '/'
         version: [main, "release{0}2.4", "release{0}2.3"]
         runc: [runc, crun]
         include:
           # containerd 2.x only ships the runc v2 shim.
-          - os: ubuntu-24.04
+          - os: ubuntu-26.04
             runtime: io.containerd.runc.v2
           - os: windows-2025
             runtime: containerd-shim-runhcs-v1

@@ -20,7 +20,7 @@
 
 # Go toolchain version, extracted from go.mod by hack/run-e2e-container.sh
 # (mirroring CI's go-version-file approach). The default is a fallback only.
-ARG GO_VERSION=1.27.0
+ARG GO_VERSION=1.27.5
 
 FROM golang:${GO_VERSION} AS containerd-builder
 
@@ -62,10 +62,10 @@ RUN RUNC_FLAVOR="${RUNC_FLAVOR}" script/setup/install-runc
 RUN script/setup/install-cni \
         "$(grep 'github.com/containernetworking/plugins' go.mod | awk '{print $2}')"
 
-# Runtime stage: ubuntu matching the CI runner (ubuntu-24.04), with only the
+# Runtime stage: ubuntu matching the CI runner (ubuntu-26.04), with only the
 # packages needed to run containerd and critest. The build toolchain stays in
 # the builder stage and never reaches the final image.
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 RUN apt-get update && apt-get install -y \
     apparmor-utils \
