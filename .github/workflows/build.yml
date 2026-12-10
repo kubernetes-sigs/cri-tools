@@ -69,7 +69,7 @@ jobs:
     strategy:
       matrix:
         os:
-          [ubuntu-24.04, macos-latest] # TODO: make releases on 'linux-ppc64le' 'windows-2025'
+          [ubuntu-26.04, macos-latest] # TODO: make releases on 'linux-ppc64le' 'windows-2025'
           # Ref: https://github.com/uraimo/run-on-arch-action
     steps:
       - name: Checkout
@@ -104,5 +104,5 @@ jobs:
       - uses: creyD/prettier_action@8c18391fdc98ed0d884c6345f03975edac71b8f0 # v4.6
         with:
           dry: true
-          prettier_version: 3.9.6
+          prettier_version: 3.10.2
           prettier_options: --write .

@@ -13,7 +13,7 @@ dependencies:
         match: VERSION=
 
   - name: go
-    version: 1.27.0
+    version: 1.27.5
     refPaths:
       - path: go.mod
         match: ^go
@@ -23,19 +23,19 @@ dependencies:
         match: GO_VERSION=
 
   - name: zeitgeist
-    version: v0.8.0
+    version: v0.11.0
     refPaths:
       - path: Makefile
         match: ZEITGEIST_VERSION =
 
   - name: zizmor
-    version: v1.30.0
+    version: v1.33.1
     refPaths:
       - path: Makefile
         match: ZIZMOR_VERSION :=
 
   - name: golangci-lint
-    version: v2.13.2
+    version: v2.15.0
     refPaths:
       - path: Makefile
         match: GOLANGCI_LINT_VERSION :=
@@ -47,7 +47,7 @@ dependencies:
         match: REPO_INFRA_VERSION =
 
   - name: prettier
-    version: 3.9.6
+    version: 3.10.2
     refPaths:
       - path: Makefile
         match: PRETTIER_VERSION =
@@ -55,20 +55,20 @@ dependencies:
         match: "prettier_version:"
 
   - name: release-notes
-    version: v0.21.1
+    version: v0.24.1
     refPaths:
       - path: hack/release-notes.sh
         match: VERSION=
 
   - name: ubuntu
-    version: "24.04"
+    version: "26.04"
     refPaths:
       - path: .github/workflows/build.yml
-        match: "ubuntu-24"
+        match: "ubuntu-26"
       - path: .github/workflows/containerd.yml
-        match: "ubuntu-24"
+        match: "ubuntu-26"
       - path: .github/workflows/crio.yml
-        match: "ubuntu-24"
+        match: "ubuntu-26"
       - path: images/containerd-local-test/Dockerfile
         match: "ubuntu:"
 
@@ -83,7 +83,15 @@ dependencies:
         match: FROM
 
   - name: nginx
-    version: 1.30.4
+    version: 1.30.8
     refPaths:
       - path: images/hostnet-nginx/Dockerfile
         match: FROM
+
+  - name: runc
+    version: v1.6.0
+    refPaths:
+      - path: .github/workflows/crio.yml
+        match: "name: Install runc"
+      - path: .github/workflows/crio.yml
+        match: runc/releases/download
