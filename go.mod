@@ -25,12 +25,12 @@ require (
 	golang.org/x/text v0.44.0
 	google.golang.org/grpc v1.85.0
 	google.golang.org/protobuf v1.36.12
-	k8s.io/client-go v0.38.0-rc.1
-	k8s.io/cri-api v0.38.0-rc.1
-	k8s.io/cri-client v0.38.0-rc.1
-	k8s.io/kubectl v0.38.0-rc.1
-	k8s.io/kubelet v0.38.0-rc.1
-	k8s.io/streaming v0.38.0-rc.1
+	k8s.io/client-go v0.39.0-alpha.0
+	k8s.io/cri-api v0.39.0-alpha.0
+	k8s.io/cri-client v0.39.0-alpha.0
+	k8s.io/kubectl v0.39.0-alpha.0
+	k8s.io/kubelet v0.39.0-alpha.0
+	k8s.io/streaming v0.39.0-alpha.0
 	sigs.k8s.io/yaml v1.6.0
 )
 
@@ -85,10 +85,10 @@ require (
 	google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
 	gopkg.in/inf.v0 v0.9.1 // indirect
-	k8s.io/api v0.38.0-rc.1 // indirect
-	k8s.io/apimachinery v0.38.0-rc.1 // indirect
-	k8s.io/cli-runtime v0.38.0-rc.1 // indirect
-	k8s.io/component-base v0.38.0-rc.1 // indirect
+	k8s.io/api v0.39.0-alpha.0 // indirect
+	k8s.io/apimachinery v0.39.0-alpha.0 // indirect
+	k8s.io/cli-runtime v0.39.0-alpha.0 // indirect
+	k8s.io/component-base v0.39.0-alpha.0 // indirect
 	k8s.io/klog/v2 v2.140.0 // indirect
 	k8s.io/utils v0.0.0-20260626114624-be93311217bd // indirect
 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
