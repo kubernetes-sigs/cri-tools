@@ -12,5 +12,5 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-FROM nginx:1.30.4
+FROM nginx:1.30.9
 COPY default.conf /etc/nginx/conf.d/default.conf

@@ -27,14 +27,14 @@ jobs:
         # ╟──────────────────┼───────────┼─────────╢
         # ║ hcshim           │           │ runhcs  ║
         # ╚══════════════════╧═══════════╧═════════╝
-        os: [ubuntu-24.04, windows-2025]
+        os: [ubuntu-26.04, windows-2025]
         # not every command likes the slash in branch name.
         # So will use format command to replace to either `_` or '/'
         version: [main, "release{0}2.4", "release{0}2.3"]
         runc: [runc, crun]
         include:
           # containerd 2.x only ships the runc v2 shim.
-          - os: ubuntu-24.04
+          - os: ubuntu-26.04
             runtime: io.containerd.runc.v2
           - os: windows-2025
             runtime: containerd-shim-runhcs-v1
@@ -257,17 +257,19 @@ jobs:
       - name: Install ginkgo on Linux
         if: startsWith(matrix.os, 'ubuntu')
         shell: bash
+        working-directory: ${{ github.workspace }}/src/github.com/kubernetes-sigs/cri-tools
         run: |
           sudo chown -R $(id -u):$(id -g) $(go env GOPATH)
-          go install github.com/onsi/ginkgo/v2/ginkgo@latest
+          go install github.com/onsi/ginkgo/v2/ginkgo
           ginkgo version
           sudo cp $(command -v ginkgo) /usr/local/bin
 
       - name: Install ginkgo on Windows
         if: startsWith(matrix.os, 'windows')
         shell: bash
+        working-directory: ${{ github.workspace }}/src/github.com/kubernetes-sigs/cri-tools
         run: |
-          go install github.com/onsi/ginkgo/v2/ginkgo@latest
+          go install github.com/onsi/ginkgo/v2/ginkgo
           ginkgo version
           cp $(command -v ginkgo) /usr/local/bin
 
