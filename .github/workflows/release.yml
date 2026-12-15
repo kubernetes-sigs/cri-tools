@@ -3,8 +3,6 @@ on:
   push:
     tags:
       - "*"
-# `make release-notes release` and ncipollo/release-action authenticate via
-# secrets.GH_TOKEN; the default GITHUB_TOKEN only needs read access.
 permissions:
   contents: read
 
@@ -12,6 +10,9 @@ jobs:
   publish:
     name: release
     runs-on: ubuntu-latest
+    # Required by ncipollo/release-action to create the release and upload assets.
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,14 +24,14 @@ jobs:
           cache: false
       - run: make release-notes release
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
       # ncipollo/release-action handles create-or-update atomically
       - uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0 # zizmor: ignore[superfluous-actions]
         with:
           allowUpdates: true
           artifacts: _output/releases/*
           bodyFile: release-notes.md
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ github.token }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-notes
