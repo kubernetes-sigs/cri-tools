@@ -157,6 +157,25 @@ jobs:
           # Clean the tmp GOPATH dir.
           rm -rf "${GOPATH}"
 
+      # Docker creates the "nat" HNS network that the CNI configuration below
+      # relies on, but its service sometimes fails on boot:
+      # https://github.com/actions/runner-images/issues/13729
+      # The service reports running before the network exists and can still die
+      # afterwards, so wait for the network instead of the service.
+      - name: Wait for the nat network on Windows
+        if: startsWith(matrix.os, 'windows')
+        shell: powershell
+        run: |
+          $deadline = (Get-Date).AddMinutes(2)
+          while (-not (Get-NetIPAddress -InterfaceAlias 'vEthernet (nat)' -AddressFamily IPv4 -ErrorAction SilentlyContinue)) {
+            if ((Get-Date) -gt $deadline) {
+              throw "Docker did not create the nat network in time"
+            }
+            # Does nothing if the service is running already.
+            Start-Service -Name docker -ErrorAction Continue
+            Start-Sleep -Seconds 2
+          }
+
       - name: Configure cni on Windows
         if: startsWith(matrix.os, 'windows')
         shell: bash
