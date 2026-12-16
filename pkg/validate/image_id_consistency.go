@@ -17,6 +17,9 @@ limitations under the License.
 package validate
 
 import (
+	"context"
+	"time"
+
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	internalapi "k8s.io/cri-api/pkg/apis"
@@ -94,12 +97,7 @@ var _ = framework.KubeDescribe("Image Identifier Consistency", func() {
 			containerID, err := rc.CreateContainer(ctx, podID, containerConfig, podConfig)
 			framework.ExpectNoError(err, "failed to create container")
 
-			defer func() {
-				// The image's default entrypoint may still be running, and
-				// runtimes reject removing a running container.
-				Expect(rc.StopContainer(ctx, containerID, 0)).NotTo(HaveOccurred())
-				Expect(rc.RemoveContainer(ctx, containerID)).NotTo(HaveOccurred())
-			}()
+			defer stopAndRemoveContainer(ctx, rc, containerID)
 
 			err = rc.StartContainer(ctx, containerID)
 			framework.ExpectNoError(err, "failed to start container")
@@ -228,12 +226,7 @@ var _ = framework.KubeDescribe("Image Identifier Consistency", func() {
 			containerID, err := rc.CreateContainer(ctx, podID, containerConfig, podConfig)
 			framework.ExpectNoError(err, "failed to create container")
 
-			defer func() {
-				// The image's default entrypoint may still be running, and
-				// runtimes reject removing a running container.
-				Expect(rc.StopContainer(ctx, containerID, 0)).NotTo(HaveOccurred())
-				Expect(rc.RemoveContainer(ctx, containerID)).NotTo(HaveOccurred())
-			}()
+			defer stopAndRemoveContainer(ctx, rc, containerID)
 
 			err = rc.StartContainer(ctx, containerID)
 			framework.ExpectNoError(err, "failed to start container")
@@ -261,3 +254,19 @@ var _ = framework.KubeDescribe("Image Identifier Consistency", func() {
 		},
 	)
 })
+
+// stopAndRemoveContainer stops the container, because the default entrypoint of
+// the image may still be running and runtimes reject removing a running
+// container, and removes it afterwards.
+func stopAndRemoveContainer(ctx context.Context, c internalapi.RuntimeService, containerID string) {
+	Expect(c.StopContainer(ctx, containerID, 0)).NotTo(HaveOccurred())
+
+	// containerd may return from StopContainer before it records the exit if the
+	// container exits on its own at the same time. Do not wait for the exited
+	// state, because a container which failed to start never reaches it.
+	Eventually(func() runtimeapi.ContainerState {
+		return getContainerStatus(ctx, c, containerID).GetState()
+	}, time.Minute, time.Second).ShouldNot(Equal(runtimeapi.ContainerState_CONTAINER_RUNNING))
+
+	Expect(c.RemoveContainer(ctx, containerID)).NotTo(HaveOccurred())
+}
