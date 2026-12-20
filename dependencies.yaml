@@ -1,7 +1,7 @@
 ---
 dependencies:
   - name: cri-tools
-    version: v1.37.0
+    version: v1.38.0
     refPaths:
       - path: README.md
         match: VERSION=
